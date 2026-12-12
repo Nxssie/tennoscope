@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1c20"/>
+      <stop offset="1" stop-color="#0b0c0e"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d27a"/>
+      <stop offset="1" stop-color="#d8b04a"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8923c"/>
+      <stop offset="1" stop-color="#7a5f26"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8ebef"/>
+      <stop offset="1" stop-color="#868d97"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Plate with two clipped corners, the app's field-console shape -->
+  <path d="M176 64 H896 Q960 64 960 128 V848 L848 960 H128 Q64 960 64 896 V176 Z"
+        fill="url(#plate)" stroke="#3c4048" stroke-width="8"/>
+
+  <!-- Scope ring and reticle ticks -->
+  <circle cx="512" cy="512" r="330" fill="none" stroke="url(#ring)" stroke-width="28"/>
+  <circle cx="512" cy="512" r="282" fill="none" stroke="#3c4048" stroke-width="6"/>
+  <g stroke="#c3c8cf" stroke-width="28" stroke-linecap="square">
+    <line x1="512" y1="140" x2="512" y2="206"/>
+    <line x1="512" y1="818" x2="512" y2="884"/>
+    <line x1="140" y1="512" x2="206" y2="512"/>
+    <line x1="818" y1="512" x2="884" y2="512"/>
+  </g>
+
+  <!-- Faceted relic: an elongated octahedral crystal -->
+  <g stroke="#0b0c0e" stroke-width="6" stroke-linejoin="round">
+    <polygon points="512,250 382,430 512,512" fill="url(#goldLight)"/>
+    <polygon points="512,250 642,430 512,512" fill="url(#goldDark)"/>
+    <polygon points="382,430 382,594 512,512" fill="#c9a043"/>
+    <polygon points="642,430 642,594 512,512" fill="#8f7030"/>
+    <polygon points="382,594 512,774 512,512" fill="url(#goldDark)"/>
+    <polygon points="642,594 512,774 512,512" fill="#6b5220"/>
+  </g>
+  <!-- Highlight glint -->
+  <polygon points="512,286 420,416 470,446" fill="#fff4cf" opacity="0.55"/>
+</svg>
