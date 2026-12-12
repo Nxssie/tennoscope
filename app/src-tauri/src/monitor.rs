@@ -1432,6 +1432,7 @@ pub(crate) fn run(
                         if let Ok(mut runtime) = shared.lock() {
                             runtime.last_ee_log_path = Some(ee_path.clone());
                         }
+                        crate::reward_locale::prepare(ee_path);
                         // The overlay's presence is edge-triggered from the log and the live
                         // tail starts at EOF, so a kiosk already on screen when the app started
                         // has no open marker left for us to see. Fold the recent tail once, at

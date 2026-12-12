@@ -44,6 +44,7 @@ mod overlay_window;
 mod preferences;
 pub mod report;
 pub mod reward_capture;
+mod reward_locale;
 mod reward_log;
 mod reward_observer;
 mod reward_ocr;
