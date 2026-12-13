@@ -1,10 +1,8 @@
 # Publicar una versión de Vigía
 
-Un push a `main` o una PR que toque Vigía ejecuta [Vigía CI](.github/workflows/vigia-ci.yml).
+[Vigía CI](.github/workflows/vigia-ci.yml) solo se lanza a mano: `gh workflow run vigia-ci.yml`.
 Un tag `vigia-vX.Y.Z` ejecuta [Vigía release](.github/workflows/vigia-release.yml), que compila,
 prueba y deja un **borrador** de release. Nada es público hasta que lo publicas a mano.
-
-Los tags `v*` siguen siendo de TennoScope (Tauri); `release.yml` excluye `vigia-v*`.
 
 ## Versión
 

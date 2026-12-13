@@ -1,32 +1,7 @@
 name: Vigía CI
 
+# Manual only: run it from the Actions tab or with `gh workflow run vigia-ci.yml`.
 on:
-  push:
-    branches: [main]
-    paths:
-      - experiments/gpui-overlay/**
-      # Vigía compiles these too: path dependencies, #[path] modules and include_bytes! inputs.
-      - crates/**
-      - app/src-tauri/src/**
-      - app/src-tauri/tests/fixtures/**
-      - app/src-tauri/icons/**
-      - app/src/assets/**
-      - rust-toolchain.toml
-      - packaging/vigia/**
-      - .github/workflows/vigia-ci.yml
-  # Same list as above; keep both in step.
-  pull_request:
-    paths:
-      - experiments/gpui-overlay/**
-      # Vigía compiles these too: path dependencies, #[path] modules and include_bytes! inputs.
-      - crates/**
-      - app/src-tauri/src/**
-      - app/src-tauri/tests/fixtures/**
-      - app/src-tauri/icons/**
-      - app/src/assets/**
-      - rust-toolchain.toml
-      - packaging/vigia/**
-      - .github/workflows/vigia-ci.yml
   workflow_dispatch:
 
 concurrency:

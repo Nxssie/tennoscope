@@ -13,7 +13,7 @@ contiene todo lo necesario para distribuirla. El empaquetado de TennoScope (Taur
 | [`update-pkgbuild-sums.sh`](update-pkgbuild-sums.sh) | Fija `pkgver` y `sha256sums` de ambos PKGBUILD contra una release pública |
 
 Los workflows son [`vigia-release.yml`](../../.github/workflows/vigia-release.yml) (tags
-`vigia-v*`) y [`vigia-ci.yml`](../../.github/workflows/vigia-ci.yml) (PR y `main`). Cómo publicar
+`vigia-v*`) y [`vigia-ci.yml`](../../.github/workflows/vigia-ci.yml) (manual). Cómo publicar
 una versión: [RELEASING-VIGIA.md](../../RELEASING-VIGIA.md).
 
 ## Artefactos de una release
