@@ -1,5 +1,7 @@
 # Linux packaging
 
+Vigía, the native GPUI app, has its own recipes and docs in [`vigia/`](vigia/README.md).
+
 This directory is for people building or repackaging TennoScope. If you only want to install it,
 the [README's install section](../README.md#install) is shorter.
 
