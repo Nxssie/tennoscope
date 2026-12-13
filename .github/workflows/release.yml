@@ -4,7 +4,8 @@ name: Release
 # branch push, so merging to main never publishes anything.
 on:
   push:
-    tags: ["v*"]
+    # `v*` also matches Vigía's `vigia-v*` tags, which vigia-release.yml owns.
+    tags: ["v*", "!vigia-v*"]
   workflow_dispatch:
 
 permissions:
