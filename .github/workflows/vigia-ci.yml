@@ -1,0 +1,84 @@
+name: Vigía CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - experiments/gpui-overlay/**
+      # Vigía compiles these too: path dependencies, #[path] modules and include_bytes! inputs.
+      - crates/**
+      - app/src-tauri/src/**
+      - app/src-tauri/tests/fixtures/**
+      - app/src-tauri/icons/**
+      - app/src/assets/**
+      - rust-toolchain.toml
+      - packaging/vigia/**
+      - .github/workflows/vigia-ci.yml
+  # Same list as above; keep both in step.
+  pull_request:
+    paths:
+      - experiments/gpui-overlay/**
+      # Vigía compiles these too: path dependencies, #[path] modules and include_bytes! inputs.
+      - crates/**
+      - app/src-tauri/src/**
+      - app/src-tauri/tests/fixtures/**
+      - app/src-tauri/icons/**
+      - app/src/assets/**
+      - rust-toolchain.toml
+      - packaging/vigia/**
+      - .github/workflows/vigia-ci.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  vigia:
+    name: Vigía
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: experiments/gpui-overlay
+    steps:
+      - uses: actions/checkout@v5
+
+      # Keep in step with vigia-release.yml. tesseract runs the reward reader tests that are not
+      # marked #[ignore]; dpkg-dev gives build-deb.sh its dpkg-shlibdeps.
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            build-essential pkg-config clang libclang-dev \
+            libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libxcb1-dev \
+            libfontconfig-dev libfreetype-dev libvulkan1 mesa-vulkan-drivers \
+            dpkg-dev tesseract-ocr tesseract-ocr-eng tesseract-ocr-spa
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: experiments/gpui-overlay -> target
+          shared-key: vigia
+
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - run: cargo build --locked --bin vigia
+
+      # The packaging scripts run on every tag; exercise them here against the debug binary so a
+      # broken script is found before a release, not during one.
+      - name: Packaging scripts
+        working-directory: .
+        run: |
+          for script in packaging/vigia/*.sh experiments/gpui-overlay/install-local.sh; do
+            bash -n "$script"
+          done
+          packaging/vigia/make-tarball.sh experiments/gpui-overlay/target/debug/vigia "$RUNNER_TEMP/dist"
+          (cd "$RUNNER_TEMP/dist" && sha256sum --check vigia-x86_64-linux.tar.gz.sha256)
+          packaging/vigia/build-deb.sh --binary experiments/gpui-overlay/target/debug/vigia --out "$RUNNER_TEMP/dist"
+          dpkg-deb --info "$RUNNER_TEMP"/dist/vigia_*_amd64.deb
