@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Fija pkgver y sha256sums de los dos PKGBUILD de Vigía contra una release ya pública.
+# Fija pkgver y sha256sums de los dos PKGBUILD de Void Lens contra una release ya pública.
 #
-# Uso: packaging/vigia/update-pkgbuild-sums.sh X.Y.Z
+# Uso: packaging/voidlens/update-pkgbuild-sums.sh X.Y.Z
 #
-# - PKGBUILD (vigia): descarga el archivo fuente del tag vigia-vX.Y.Z y calcula su sha256.
-# - bin/PKGBUILD (vigia-bin): descarga vigia-x86_64-linux.tar.gz y su .sha256 de la release,
+# - PKGBUILD (voidlens): descarga el archivo fuente del tag voidlens-vX.Y.Z y calcula su sha256.
+# - bin/PKGBUILD (voidlens-bin): descarga voidlens-x86_64-linux.tar.gz y su .sha256 de la release,
 #   comprueba que coinciden y fija ambos.
 #
 # Solo lee de GitHub; no publica nada. Pon pkgrel=1 a mano si cambia la versión.
@@ -16,9 +16,9 @@ if [ "$#" -ne 1 ] || ! [[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
 fi
 version=$1
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-repo_url="${VIGIA_REPO_URL:-https://github.com/Nxssie/tennoscope}"
-tag="vigia-v${version}"
-asset=vigia-x86_64-linux.tar.gz
+repo_url="${VOIDLENS_REPO_URL:-https://github.com/Nxssie/tennoscope}"
+tag="voidlens-v${version}"
+asset=voidlens-x86_64-linux.tar.gz
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -55,5 +55,5 @@ rewrite() {
 rewrite "${here}/PKGBUILD" "'${src_sum}'"
 rewrite "${here}/bin/PKGBUILD" "'${bin_sum}' '${sha_sum}'"
 
-echo "vigia      ${version}  ${src_sum}"
-echo "vigia-bin  ${version}  ${bin_sum} (tarball), ${sha_sum} (.sha256)"
+echo "voidlens      ${version}  ${src_sum}"
+echo "voidlens-bin  ${version}  ${bin_sum} (tarball), ${sha_sum} (.sha256)"

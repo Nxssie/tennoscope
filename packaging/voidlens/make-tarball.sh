@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Empaqueta un binario `vigia` ya compilado en el tarball de release:
+# Empaqueta un binario `voidlens` ya compilado en el tarball de release:
 #
-#   vigia-x86_64-linux.tar.gz          (contrato con el actualizador: no cambies el nombre)
-#   vigia-x86_64-linux.tar.gz.sha256   (formato de `sha256sum`: "<hex>  vigia-x86_64-linux.tar.gz")
+#   voidlens-x86_64-linux.tar.gz          (contrato con el actualizador: no cambies el nombre)
+#   voidlens-x86_64-linux.tar.gz.sha256   (formato de `sha256sum`: "<hex>  voidlens-x86_64-linux.tar.gz")
 #
-# Contenido, bajo un único directorio raíz `vigia-x86_64-linux/`:
+# Contenido, bajo un único directorio raíz `voidlens-x86_64-linux/`:
 #
-#   vigia            binario (0755)
-#   vigia.desktop    lanzador (Exec=vigia, Icon=vigia)
-#   vigia.png        icono 128x128
+#   voidlens            binario (0755)
+#   voidlens.desktop    lanzador (Exec=voidlens, Icon=voidlens)
+#   voidlens.png        icono 128x128
 #   LICENSE          GPL-3.0-only
-#   README.md        README de Vigía
+#   README.md        README de Void Lens
 #
-# Uso: packaging/vigia/make-tarball.sh RUTA_AL_BINARIO DIRECTORIO_DE_SALIDA
+# Uso: packaging/voidlens/make-tarball.sh RUTA_AL_BINARIO DIRECTORIO_DE_SALIDA
 set -euo pipefail
 umask 022
 
@@ -24,12 +24,12 @@ fi
 bin_src=$1
 out_dir=$2
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
-name=vigia-x86_64-linux
+name=voidlens-x86_64-linux
 asset="${name}.tar.gz"
 
 [ -x "$bin_src" ] || { echo "No es un ejecutable: ${bin_src}" >&2; exit 1; }
 for path in \
-  "${repo_root}/experiments/gpui-overlay/vigia.desktop" \
+  "${repo_root}/experiments/gpui-overlay/voidlens.desktop" \
   "${repo_root}/app/src-tauri/icons/128x128.png" \
   "${repo_root}/LICENSE" \
   "${repo_root}/experiments/gpui-overlay/README.md"; do
@@ -42,9 +42,9 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 
 # -s quita la tabla de símbolos (unos 8 MiB menos en el binario de release).
-install -Dm755 -s "$bin_src" "${stage}/${name}/vigia"
-install -Dm644 "${repo_root}/experiments/gpui-overlay/vigia.desktop" "${stage}/${name}/vigia.desktop"
-install -Dm644 "${repo_root}/app/src-tauri/icons/128x128.png" "${stage}/${name}/vigia.png"
+install -Dm755 -s "$bin_src" "${stage}/${name}/voidlens"
+install -Dm644 "${repo_root}/experiments/gpui-overlay/voidlens.desktop" "${stage}/${name}/voidlens.desktop"
+install -Dm644 "${repo_root}/app/src-tauri/icons/128x128.png" "${stage}/${name}/voidlens.png"
 install -Dm644 "${repo_root}/LICENSE" "${stage}/${name}/LICENSE"
 install -Dm644 "${repo_root}/experiments/gpui-overlay/README.md" "${stage}/${name}/README.md"
 

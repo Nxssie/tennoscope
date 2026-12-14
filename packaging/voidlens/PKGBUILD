@@ -1,8 +1,8 @@
 # Maintainer: Nxssie <https://github.com/Nxssie/tennoscope/issues>
 #
-# Compila Vigía desde el tag `vigia-v${pkgver}`. Para instalar el binario de la release sin
-# toolchain, usa bin/PKGBUILD (vigia-bin).
-pkgname=vigia
+# Compila Void Lens desde el tag `voidlens-v${pkgver}`. Para instalar el binario de la release sin
+# toolchain, usa bin/PKGBUILD (voidlens-bin).
+pkgname=voidlens
 pkgver=0.1.0
 pkgrel=1
 pkgdesc='Warframe relic reward overlay and Prime collection (X11/XWayland)'
@@ -22,11 +22,11 @@ optdepends=(
 makedepends=('cargo' 'clang')
 # Los tests del lector de recompensas que no están marcados #[ignore] ejecutan tesseract.
 checkdepends=('tesseract' 'tesseract-data-eng')
-conflicts=('vigia-bin')
-# GitHub nombra el directorio del archivo como <repo>-<tag>: tennoscope-vigia-v0.1.0.
-_srcdir="tennoscope-vigia-v${pkgver}"
-source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/vigia-v${pkgver}.tar.gz")
-# Se fija con packaging/vigia/update-pkgbuild-sums.sh cuando el tag es público.
+conflicts=('voidlens-bin')
+# GitHub nombra el directorio del archivo como <repo>-<tag>: tennoscope-voidlens-v0.1.0.
+_srcdir="tennoscope-voidlens-v${pkgver}"
+source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/voidlens-v${pkgver}.tar.gz")
+# Se fija con packaging/voidlens/update-pkgbuild-sums.sh cuando el tag es público.
 sha256sums=('SKIP')
 
 # makepkg.conf activa `lto` por defecto y mete -flto=auto en CFLAGS; el sqlite que compila
@@ -42,9 +42,9 @@ prepare() {
 build() {
   cd "${srcdir}/${_srcdir}/experiments/gpui-overlay"
   export CARGO_TARGET_DIR="${srcdir}/target"
-  # Vigía incluye con include_bytes! y #[path] ficheros de app/ y crates/: se compila desde el
+  # Void Lens incluye con include_bytes! y #[path] ficheros de app/ y crates/: se compila desde el
   # árbol completo del repo, nunca desde el crate suelto.
-  cargo build --frozen --release --bin vigia
+  cargo build --frozen --release --bin voidlens
 }
 
 check() {
@@ -55,9 +55,9 @@ check() {
 
 package() {
   cd "${srcdir}/${_srcdir}"
-  install -Dm755 "${srcdir}/target/release/vigia" "${pkgdir}/usr/bin/vigia"
-  install -Dm644 experiments/gpui-overlay/vigia.desktop "${pkgdir}/usr/share/applications/vigia.desktop"
-  install -Dm644 app/src-tauri/icons/128x128.png "${pkgdir}/usr/share/icons/hicolor/128x128/apps/vigia.png"
+  install -Dm755 "${srcdir}/target/release/voidlens" "${pkgdir}/usr/bin/voidlens"
+  install -Dm644 experiments/gpui-overlay/voidlens.desktop "${pkgdir}/usr/share/applications/voidlens.desktop"
+  install -Dm644 app/src-tauri/icons/128x128.png "${pkgdir}/usr/share/icons/hicolor/128x128/apps/voidlens.png"
   install -Dm644 experiments/gpui-overlay/README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
   # GPL-3.0-only es una licencia común en Arch (paquete licenses): no hace falta copiar el texto.
 }
